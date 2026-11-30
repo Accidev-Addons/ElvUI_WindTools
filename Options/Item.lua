@@ -5,7 +5,6 @@ local async = W.Utilities.Async
 local LSM = E.Libs.LSM
 
 local DI = W:GetModule("DeleteItem")
-local FL = W:GetModule("FastLoot")
 local TD = W:GetModule("Trade")
 local EB = W:GetModule("ExtraItemsBar")
 local CT = W:GetModule("Contacts")
@@ -632,50 +631,6 @@ options.delete = {
 				CLICK = L["Fill by click"],
 				AUTO = L["Auto Fill"],
 			},
-		},
-	},
-}
-
-options.fastLoot = {
-	order = 4,
-	type = "group",
-	name = L["Fast Loot"],
-	get = function(info)
-		return E.db.WT.item.fastLoot[info[#info]]
-	end,
-	set = function(info, value)
-		E.db.WT.item.fastLoot[info[#info]] = value
-		FL:ProfileUpdate()
-	end,
-	args = {
-		desc = {
-			order = 0,
-			type = "group",
-			inline = true,
-			name = L["Description"],
-			args = {
-				feature = {
-					order = 1,
-					type = "description",
-					name = L["This module will accelerate the speed of loot."],
-					fontSize = "medium",
-				},
-			},
-		},
-		enable = {
-			order = 1,
-			type = "toggle",
-			name = L["Enable"],
-			width = "full",
-		},
-		limit = {
-			order = 2,
-			type = "range",
-			name = L["Limit"],
-			desc = L["The time delay between every loot operations. (Default is 0.3)"],
-			min = 0.05,
-			max = 0.5,
-			step = 0.01,
 		},
 	},
 }

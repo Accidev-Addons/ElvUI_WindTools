@@ -176,10 +176,6 @@ P.item = {
 		delKey = true,
 		fillIn = "CLICK",
 	},
-	fastLoot = {
-		enable = true,
-		limit = 0.3,
-	},
 	trade = {
 		enable = true,
 		thanksButton = true,

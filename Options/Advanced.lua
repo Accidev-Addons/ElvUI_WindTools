@@ -304,16 +304,6 @@ options.reset = {
 						end)
 					end,
 				},
-				fastLoot = {
-					order = 4,
-					type = "execute",
-					name = L["Fast Loot"],
-					func = function()
-						E:StaticPopup_Show("WINDTOOLS_RESET_MODULE", L["Fast Loot"], nil, function()
-							E.db.WT.item.fastLoot = P.item.fastLoot
-						end)
-					end,
-				},
 				trade = {
 					order = 5,
 					type = "execute",

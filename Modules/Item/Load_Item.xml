@@ -4,7 +4,6 @@
 	<Script file='ExtendMerchantPages.lua'/>
 	<Script file='ExtraItemBar.lua'/>
 	<Script file='ExtraItemBar_Data.lua'/>
-	<Script file='FastLoot.lua'/>
 	<Script file='Inspect.lua'/>
 	<Script file='ItemLevel.lua'/>
 	<Script file='Trade.lua'/>
