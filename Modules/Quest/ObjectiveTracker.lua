@@ -84,16 +84,16 @@ function OT:CosmeticBar(header)
 
 	-- Color
 	if self.db.cosmeticBar.color.mode == "CLASS" then
+		bar:SetGradientAlpha("HORIZONTAL", 1, 1, 1, 1, 1, 1, 1, 1)
 		bar:SetVertexColor(C.ExtractColorFromTable(E.myClassColor))
 	elseif self.db.cosmeticBar.color.mode == "NORMAL" then
+		bar:SetGradientAlpha("HORIZONTAL", 1, 1, 1, 1, 1, 1, 1, 1)
 		bar:SetVertexColor(C.ExtractColorFromTable(self.db.cosmeticBar.color.normalColor))
 	elseif self.db.cosmeticBar.color.mode == "GRADIENT" then
 		bar:SetVertexColor(1, 1, 1)
-		bar:SetGradient(
-			"HORIZONTAL",
-			C.CreateColorFromTable(self.db.cosmeticBar.color.gradientColor1),
-			C.CreateColorFromTable(self.db.cosmeticBar.color.gradientColor2)
-		)
+		local r1, g1, b1, a1 = C.ExtractColorFromTable(self.db.cosmeticBar.color.gradientColor1)
+		local r2, g2, b2, a2 = C.ExtractColorFromTable(self.db.cosmeticBar.color.gradientColor2)
+		bar:SetGradientAlpha("HORIZONTAL", r1, g1, b1, a1, r2, g2, b2, a2)
 	end
 
 	bar.backdrop:SetAlpha(self.db.cosmeticBar.borderAlpha)
