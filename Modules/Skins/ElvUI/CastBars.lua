@@ -20,7 +20,7 @@ function S:ElvUI_UnitFrames_SkinCastBar(_, frame)
 	local windBg = frame.Castbar.windShadowBackdrop
 	local iconBg = frame.Castbar.ButtonIcon.bg
 	local mode
-	if db.iconAttached then
+	if db.iconAttached and db.icon then
 		mode = frame.ORIENTATION == "RIGHT" and "AttachRight" or "AttachLeft"
 	else
 		mode = "NotAttach"
@@ -47,8 +47,6 @@ function S:ElvUI_UnitFrames_SkinCastBar(_, frame)
 
 		windBg:ClearAllPoints()
 		if mode == "AttachRight" then
-			-- |--------------- Time Bar ---------------|-- Icon --|
-			-- |---------------- windShadowBackdrop ----------------|
 			windBg:Point("TOPLEFT", frame.Castbar.backdrop, "TOPLEFT")
 			windBg:Point("BOTTOMLEFT", frame.Castbar.backdrop, "BOTTOMLEFT")
 			windBg:Point("TOPRIGHT", iconBg, "TOPRIGHT")
