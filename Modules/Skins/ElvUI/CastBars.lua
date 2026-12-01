@@ -19,9 +19,15 @@ function S:ElvUI_UnitFrames_SkinCastBar(_, frame)
 
 	local windBg = frame.Castbar.windShadowBackdrop
 	local iconBg = frame.Castbar.ButtonIcon.bg
+	local mode
+	if db.iconAttached and db.icon then
+		mode = frame.ORIENTATION == "RIGHT" and "AttachRight" or "AttachLeft"
+	else
+		mode = "NotAttach"
+	end
 
-	if not db.iconAttached then
-		if not windBg.mode or windBg.mode ~= "NotAttach" then
+	if mode == "NotAttach" then
+		if windBg.mode ~= mode then
 			-- Icon shadow
 			self:CreateShadow(frame.Castbar.ButtonIcon.bg)
 			if frame.Castbar.ButtonIcon.bg.shadow then
@@ -31,24 +37,29 @@ function S:ElvUI_UnitFrames_SkinCastBar(_, frame)
 			-- Bar shadow
 			windBg:ClearAllPoints()
 			windBg:SetAllPoints(frame.Castbar.backdrop)
-			windBg.mode = "NotAttach"
+			windBg.mode = mode
 		end
-	else
-		if not windBg.mode or windBg.mode ~= "Attach" then
-			-- Disable icon shadow
-			if frame.Castbar.ButtonIcon.bg.shadow then
-				frame.Castbar.ButtonIcon.bg.shadow:Hide()
-			end
+	elseif windBg.mode ~= mode then
+		-- Disable icon shadow
+		if frame.Castbar.ButtonIcon.bg.shadow then
+			frame.Castbar.ButtonIcon.bg.shadow:Hide()
+		end
 
+		windBg:ClearAllPoints()
+		if mode == "AttachRight" then
+			windBg:Point("TOPLEFT", frame.Castbar.backdrop, "TOPLEFT")
+			windBg:Point("BOTTOMLEFT", frame.Castbar.backdrop, "BOTTOMLEFT")
+			windBg:Point("TOPRIGHT", iconBg, "TOPRIGHT")
+			windBg:Point("BOTTOMRIGHT", iconBg, "BOTTOMRIGHT")
+		else
 			-- |-- Icon --| ---------------- Time Bar ---------------|
 			-- |---------------- windShadowBackdrop -----------------|
-			windBg:ClearAllPoints()
 			windBg:Point("TOPRIGHT", frame.Castbar.backdrop, "TOPRIGHT")
 			windBg:Point("BOTTOMRIGHT", frame.Castbar.backdrop, "BOTTOMRIGHT")
 			windBg:Point("TOPLEFT", iconBg, "TOPLEFT")
 			windBg:Point("BOTTOMLEFT", iconBg, "BOTTOMLEFT")
-			windBg.mode = "Attach"
 		end
+		windBg.mode = mode
 	end
 
 	self:CreateShadow(windBg)
