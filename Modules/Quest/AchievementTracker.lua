@@ -1000,10 +1000,16 @@ function AT:Construct()
 	ProgressBar:SetMinMaxValues(0, 100)
 	ProgressBar:SetValue(0)
 	ProgressBar:GetStatusBarTexture():SetVertexColor(1, 1, 1)
-	ProgressBar:GetStatusBarTexture():SetGradient(
+	ProgressBar:GetStatusBarTexture():SetGradientAlpha(
 		"HORIZONTAL",
-		C.CreateColorFromTable({ r = 0.32941, g = 0.52157, b = 0.93333, a = 1 }),
-		C.CreateColorFromTable({ r = 0.25882, g = 0.84314, b = 0.86667, a = 1 })
+		0.32941,
+		0.52157,
+		0.93333,
+		1,
+		0.25882,
+		0.84314,
+		0.86667,
+		1
 	)
 	ProgressBar:CreateBackdrop("Transparent")
 	ProgressFrame.Bar = ProgressBar
