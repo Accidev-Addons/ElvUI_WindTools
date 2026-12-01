@@ -151,6 +151,10 @@ function W:UpdateScripts()
 	if profile.item then
 		profile.item.alreadyKnown = nil
 	end
+	local nameClip = profile.unitFrames and profile.unitFrames.nameClip
+	if nameClip then
+		nameClip.raid1, nameClip.raid2, nameClip.raid3 = nil, nil, nil
+	end
 	local groupInfo = profile.tooltips and profile.tooltips.groupInfo
 	if groupInfo then
 		groupInfo.hideBlizzard = nil
@@ -175,6 +179,10 @@ function W:UpdateScripts()
 			end
 		end
 	end
+
+	local skins = E.private.WT.skins
+	skins.removeParchment = nil
+	skins.lossOfControl.icon.iconShadow = nil
 
 	local backdrop = E.private.WT.quest.objectiveTracker.backdrop
 	if not backdrop.offsetXSwapped then

@@ -110,6 +110,7 @@ options.extraItemsBar = {
 					order = 1,
 					type = "input",
 					name = L["New Item ID"],
+					desc = L["Enter the item ID and press Enter. The item is added to the list and is shown on the bars whose button groups include CUSTOM."],
 					get = function()
 						return ""
 					end,
@@ -174,6 +175,7 @@ options.extraItemsBar = {
 					order = 1,
 					type = "input",
 					name = L["New Item ID"],
+					desc = L["Enter the item ID and press Enter. The item is no longer shown on the bars."],
 					get = function()
 						return ""
 					end,

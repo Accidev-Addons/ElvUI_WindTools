@@ -920,9 +920,7 @@ do
 						order = 3,
 						type = "toggle",
 						name = L["Class Icon"],
-						desc = L["Show the class icon before the player name."]
-							.. "\n"
-							.. L["This feature only works for message that sent by this module."],
+						desc = L["Show the class icon before the player name."],
 					},
 					classIconStyle = {
 						order = 4,

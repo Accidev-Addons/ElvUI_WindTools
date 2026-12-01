@@ -458,6 +458,16 @@ local function NativeStatusFilter(frame, event, message, ...)
 	return CT:ElvUIChat_AchievementMessageHandler(event, frame, message, select(11, ...)) or false
 end
 
+local function SenderClassIcon(guid)
+	if not CT.db or not CT.db.enable or not CT.db.classIcon or type(guid) ~= "string" or strsub(guid, 1, 2) ~= "0x" then
+		return
+	end
+
+	local data = CH:GetPlayerInfoByGUID(guid)
+	local icon = data and data.englishClass and F.GetClassIconStringWithStyle(data.englishClass, CT.db.classIconStyle, 16, 16)
+	return icon and icon .. " "
+end
+
 function CT:Initialize()
 	self.db = E.db.WT.social.chatText
 	if not self.db or not self.db.enable or not E.private.chat.enable then
@@ -471,6 +481,7 @@ function CT:Initialize()
 	if not self.messageFiltersRegistered then
 		ChatFrame_AddMessageEventFilter("CHAT_MSG_SYSTEM", NativeStatusFilter)
 		ChatFrame_AddMessageEventFilter("CHAT_MSG_GUILD_ACHIEVEMENT", NativeStatusFilter)
+		CH:AddPluginIcons(SenderClassIcon)
 		self.messageFiltersRegistered = true
 	end
 	self:RegisterEvent("PLAYER_ENTERING_WORLD")

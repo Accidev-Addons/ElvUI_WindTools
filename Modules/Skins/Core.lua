@@ -722,11 +722,6 @@ function S:Initialize()
 			self:CallLoadedAddon(addonName, object)
 		end
 	end
-
-	-- Remove parchment
-	if E.private.WT.skins.removeParchment then
-		E.private.skins.parchmentRemoverEnable = true
-	end
 end
 
 S:RegisterEvent("ADDON_LOADED")

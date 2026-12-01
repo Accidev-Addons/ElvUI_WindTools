@@ -675,7 +675,6 @@ options.reset = {
 						E:StaticPopup_Show("WINDTOOLS_RESET_MODULE", L["General"], nil, function()
 							E.private.WT.skins.enable = V.skins.enable
 							E.private.WT.skins.windtools = V.skins.windtools
-							E.private.WT.skins.removeParchment = V.skins.removeParchment
 							E.private.WT.skins.merathilisUISkin = V.skins.merathilisUISkin
 							E.private.WT.skins.shadow = V.skins.shadow
 							E.private.WT.skins.increasedSize = V.skins.increasedSize

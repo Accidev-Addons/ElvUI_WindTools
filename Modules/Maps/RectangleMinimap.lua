@@ -114,10 +114,6 @@ function RM:ChangeShape()
 	self.effectiveHeight = newHeight
 	self:UpdateMiniMapHolderAndMover(aboveSize)
 
-	local mover = _G.MinimapMover
-	local squareTop = E:Scale(halfDiff - mmOffset / mmScale - aboveSize) * mmScale
-	mover:SetClampRectInsets(0, 0, max(squareTop, 0), -max(Minimap:GetHeight() * mmScale - squareTop - mover:GetHeight(), 0))
-
 	-- Update the size and position of the panel
 	if panel:IsShown() then
 		panel:ClearAllPoints()
@@ -127,7 +123,7 @@ function RM:ChangeShape()
 
 	-- Do not allow the Minimap to be dragged off screen because the canvas cannot go off screen
 	Minimap:SetClampedToScreen(true)
-	Minimap:SetClampRectInsets(0, 0, 0, 0)
+	Minimap:SetClampRectInsets(0, 0, -halfDiff, halfDiff)
 	Minimap:ClearAllPoints()
 	Minimap:Point("TOPRIGHT", holder, -mmOffset / mmScale, -mmOffset / mmScale + halfDiff - aboveSize)
 

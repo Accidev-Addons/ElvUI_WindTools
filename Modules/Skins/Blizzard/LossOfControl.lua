@@ -39,28 +39,15 @@ function S:LossOfControlFrame_SetUpDisplay(frame)
 	frame.Icon:Point(db.icon.anchor, frame, db.icon.anchor, db.icon.offsetX, db.icon.offsetY)
 	frame.Icon:Size(db.icon.iconSize)
 
-	if db.icon.iconShadow then
-		if not frame.Icon.backdrop then
-			frame.Icon:CreateBackdrop()
-		end
-		if not frame.Icon.__windShadow then
-			self:CreateBackdropShadow(frame.Icon, true)
-			if frame.Icon.__windShadow then
-				self:BindShadowColorWithBorder(frame.Icon.backdrop)
-			end
-		end
-		if frame.Icon.backdrop and frame.Icon.backdrop.shadow then
-			frame.Icon.backdrop.shadow:Show()
-		end
+	if not frame.Icon.backdrop then
+		frame.Icon:CreateBackdrop()
+	end
 
-		local backdropDB = db.backdrop
-		if backdropDB.useCustomColor and backdropDB.r then
-			frame.Icon.backdrop:SetBackdropBorderColor(backdropDB.r, backdropDB.g, backdropDB.b)
-		else
-			frame.Icon.backdrop:SetBackdropBorderColor(unpack(E.media.bordercolor))
-		end
-	elseif frame.Icon.backdrop and frame.Icon.backdrop.shadow then
-		frame.Icon.backdrop.shadow:Hide()
+	local backdropDB = db.backdrop
+	if backdropDB.useCustomColor and backdropDB.r then
+		frame.Icon.backdrop:SetBackdropBorderColor(backdropDB.r, backdropDB.g, backdropDB.b)
+	else
+		frame.Icon.backdrop:SetBackdropBorderColor(unpack(E.media.bordercolor))
 	end
 
 	if db.abilityName.hide then

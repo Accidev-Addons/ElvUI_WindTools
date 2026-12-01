@@ -101,16 +101,6 @@ options.general = {
 					type = "toggle",
 					name = L["WindTools Modules"],
 				},
-				removeParchment = {
-					order = 2,
-					type = "toggle",
-					name = L["Parchment Remover"],
-					set = function(info, value)
-						E.private.WT.skins.removeParchment = value
-						E.private.skins.parchmentRemoverEnable = E.private.WT.skins.removeParchment
-						E:StaticPopup_Show("PRIVATE_RL")
-					end,
-				},
 			},
 		},
 		shadow = {
@@ -502,11 +492,6 @@ options.lossOfControl = {
 					min = 20,
 					max = 120,
 					step = 1,
-				},
-				iconShadow = {
-					order = 2,
-					type = "toggle",
-					name = L["Icon Shadow"],
 				},
 				hideCooldown = {
 					order = 3,

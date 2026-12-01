@@ -8,6 +8,7 @@ local _G = _G
 local ceil = ceil
 local format = format
 local ipairs = ipairs
+local min = min
 local pairs = pairs
 local sort = sort
 local strmatch = strmatch
@@ -356,7 +357,7 @@ function EB:CreateBar(id)
 		nil,
 		"ALL,WINDTOOLS",
 		function()
-			return EB.db.enable and EB.db["bar" .. id].enable
+			return not (EB.db.enable and EB.db["bar" .. id].enable)
 		end,
 		"WindTools,item,extraItemBar"
 	)
@@ -470,6 +471,8 @@ function EB:UpdateBar(id)
 		return
 	end
 
+	local moverName = "WTExtraItemsBar" .. id .. "Mover"
+
 	if not self.db.enable or not barDB.enable then
 		if bar.register then
 			UnregisterStateDriver(bar, "visibility")
@@ -477,8 +480,11 @@ function EB:UpdateBar(id)
 			bar.registeredVisibility = nil
 		end
 		bar:Hide()
+		E:DisableMover(moverName)
 		return
 	end
+
+	E:EnableMover(moverName)
 
 	local buttonID = 1
 	local added = {}
@@ -578,7 +584,7 @@ function EB:UpdateBar(id)
 
 	-- Update anchor size
 	local numMoverRows = ceil(barDB.numButtons / barDB.buttonsPerRow)
-	local numMoverCols = barDB.buttonsPerRow
+	local numMoverCols = min(barDB.numButtons, barDB.buttonsPerRow)
 	local newMoverWidth = 2 * barDB.backdropSpacing
 		+ numMoverCols * barDB.buttonWidth
 		+ (numMoverCols - 1) * barDB.spacing
