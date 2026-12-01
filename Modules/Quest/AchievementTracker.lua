@@ -151,7 +151,11 @@ local function GetCriteriaData(achievementID)
 
 	local details = {}
 	for i = 1, total do
-		local criteriaString, _, criteriaCompleted, quantity, reqQuantity = GetAchievementCriteriaInfo(achievementID, i)
+		local criteriaString, criteriaType, criteriaCompleted, quantity, reqQuantity, _, _, assetID =
+			GetAchievementCriteriaInfo(achievementID, i)
+		if criteriaType == CRITERIA_TYPE_ACHIEVEMENT and assetID then
+			criteriaString = select(2, GetAchievementInfo(assetID))
+		end
 		tinsert(
 			details,
 			{ text = criteriaString, completed = criteriaCompleted, quantity = quantity, reqQuantity = reqQuantity }
