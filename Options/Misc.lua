@@ -281,20 +281,6 @@ options.cvars = {
 				},
 			},
 		},
-		control = {
-			order = 13,
-			type = "group",
-			inline = true,
-			name = L["Control"],
-			args = {
-				ActionButtonUseKeyDown = {
-					order = 3,
-					type = "toggle",
-					name = L["Action on keydown"],
-					desc = L["Trigger the action when pressing the key down rather than releasing it."],
-				},
-			},
-		},
 	},
 }
 

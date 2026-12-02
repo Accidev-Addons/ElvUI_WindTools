@@ -7,6 +7,8 @@ local gsub = gsub
 local pairs = pairs
 local strrep = strrep
 local tinsert = tinsert
+local type = type
+local unpack = unpack
 
 -- All categories
 W.options = {
@@ -119,6 +121,69 @@ function W:RunAfterOptionsLoaded(func)
 	end
 end
 
+local function AnyDisabled(a, b)
+	if not a or a == b then
+		return b
+	end
+	if not b then
+		return a
+	end
+	return function(info)
+		return a(info) or b(info)
+	end
+end
+
+local function DisabledFunction(value)
+	if value == true then
+		return function()
+			return true
+		end
+	end
+	return type(value) == "function" and value or nil
+end
+
+local function GateByEnable(group, path, get, disabled)
+	get = group.get or get
+	local enable, gate = group.args.enable, nil
+	if type(enable) == "table" and enable.type == "toggle" then
+		local enableGet = enable.get or get
+		if type(enableGet) == "function" then
+			local info = { unpack(path) }
+			info[#info + 1] = "enable"
+			info.option, info.type, info.options, info.appName = enable, enable.type, E.Options, "ElvUI"
+			gate = function()
+				return not enableGet(info)
+			end
+		end
+	end
+
+	for key, option in pairs(group.args) do
+		if type(option) == "table" then
+			local optionDisabled
+			if option.disabled ~= false then
+				optionDisabled = AnyDisabled(disabled, DisabledFunction(option.disabled))
+				if
+					gate
+					and key ~= "enable"
+					and key ~= "desc"
+					and option.type ~= "description"
+					and option.type ~= "header"
+				then
+					optionDisabled = AnyDisabled(optionDisabled, gate)
+				end
+				if optionDisabled ~= disabled then
+					option.disabled = optionDisabled
+				end
+			end
+			if option.type == "group" and type(option.args) == "table" then
+				path[#path + 1] = key
+				GateByEnable(option, path, get, optionDisabled)
+				path[#path] = nil
+			end
+		end
+	end
+end
+
 -- ElvUI_OptionsUI Callback
 function W:OptionsCallback()
 	-- Title
@@ -178,6 +243,8 @@ function W:OptionsCallback()
 	for _, func in pairs(lazyloadFunctions) do
 		func()
 	end
+
+	GateByEnable(E.Options.args.WindTools, { "WindTools" }, E.Options.get, nil)
 end
 
 W.AnimationEaseTable = {
