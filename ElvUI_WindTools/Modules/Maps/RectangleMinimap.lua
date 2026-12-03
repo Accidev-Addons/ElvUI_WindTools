@@ -93,6 +93,9 @@ function RM:ChangeShape()
 	local holder = M.MapHolder
 	local panel = _G.MinimapPanel
 
+	-- Resize the Minimap frame itself to a real rectangle instead of keeping it square
+	-- and cropping it with a band mask. This way the map is rendered into the actual
+	-- rectangular shape and the frame corners match the visible area.
 	local heightPct = self.db.enable and self.db.heightPercentage or 1
 	local newHeight = E.MinimapSize * heightPct
 
@@ -116,6 +119,8 @@ function RM:ChangeShape()
 	Minimap:Point("TOPRIGHT", holder, -mmOffset / mmScale, -mmOffset / mmScale - aboveSize)
 	Minimap:Size(E.MinimapSize, newHeight)
 
+	-- A plain square mask keeps the whole rectangular frame visible (no band cropping).
+	-- When the module is disabled, restore the shape ElvUI would use.
 	if self.db.enable then
 		Minimap:SetMaskTexture([[Interface\ChatFrame\ChatFrameBackground]])
 	else
@@ -136,6 +141,8 @@ function RM:ChangeShape()
 		Minimap.location:Point("TOP", Minimap, 0, -4)
 	end
 
+	-- ElvUI anchors the minimap icons to the corners of the Minimap frame; since the
+	-- frame is now rectangular they land on the visible edges, so re-apply their positions.
 	M:UpdateIcons()
 
 	self:HereBeDragonsPinsFix()
