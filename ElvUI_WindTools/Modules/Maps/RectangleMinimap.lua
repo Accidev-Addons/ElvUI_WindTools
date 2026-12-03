@@ -4,11 +4,6 @@ local M = E:GetModule("Minimap")
 
 local _G = _G
 local abs = abs
-local ceil = ceil
-local floor = floor
-local format = format
-local max = max
-local min = min
 local pairs = pairs
 local select = select
 
@@ -98,52 +93,50 @@ function RM:ChangeShape()
 	local holder = M.MapHolder
 	local panel = _G.MinimapPanel
 
-	local fileID = self.db.enable and self.db.heightPercentage and min(max(floor(self.db.heightPercentage * 128), 32), 128) or 128
-	local texturePath = format([[Interface\AddOns\ElvUI_WindTools\Media\Textures\MinimapMasks\%d.tga]], fileID)
-	local heightPct = fileID / 128
+	local heightPct = self.db.enable and self.db.heightPercentage or 1
 	local newHeight = E.MinimapSize * heightPct
-	local diff = E.MinimapSize - newHeight
-	local halfDiff = ceil(diff / 2)
 
 	local mmOffset = E.PixelMode and 1 or 3
 	local mmScale = E.db.general.minimap.scale
 	local locationPanel = M.LocationPanel
 	local aboveSize = locationPanel:IsShown() and (E:Scale(LOCATION_HEIGHT) - E:Scale(1)) or 0
 
-	-- First, update the size and position of the ElvUI Minimap holder and mover
 	self.effectiveHeight = newHeight
 	self:UpdateMiniMapHolderAndMover(aboveSize)
 
-	-- Update the size and position of the panel
 	if panel:IsShown() then
 		panel:ClearAllPoints()
-		panel:Point("TOPLEFT", Minimap, "BOTTOMLEFT", -E.Border, (E.PixelMode and 0 or -3) + halfDiff)
-		panel:Point("BOTTOMRIGHT", Minimap, "BOTTOMRIGHT", E.Border, -23 + halfDiff)
+		panel:Point("TOPLEFT", Minimap, "BOTTOMLEFT", -E.Border, E.PixelMode and 0 or -3)
+		panel:Point("BOTTOMRIGHT", Minimap, "BOTTOMRIGHT", E.Border, -23)
 	end
 
-	-- Do not allow the Minimap to be dragged off screen because the canvas cannot go off screen
 	Minimap:SetClampedToScreen(true)
-	Minimap:SetClampRectInsets(0, 0, -halfDiff, halfDiff)
+	Minimap:SetClampRectInsets(0, 0, 0, 0)
 	Minimap:ClearAllPoints()
-	Minimap:Point("TOPRIGHT", holder, -mmOffset / mmScale, -mmOffset / mmScale + halfDiff - aboveSize)
+	Minimap:Point("TOPRIGHT", holder, -mmOffset / mmScale, -mmOffset / mmScale - aboveSize)
+	Minimap:Size(E.MinimapSize, newHeight)
 
-	-- Update mask
-	Minimap:SetMaskTexture(texturePath)
-	Minimap:SetHitRectInsets(0, 0, halfDiff, halfDiff)
+	if self.db.enable then
+		Minimap:SetMaskTexture([[Interface\ChatFrame\ChatFrameBackground]])
+	else
+		M:SetMinimapMask(not M.db.circle)
+	end
 
-	-- Update the size and position of the Minimap
+	Minimap:SetHitRectInsets(0, 0, 0, 0)
+
 	Minimap.backdrop:ClearAllPoints()
-	Minimap.backdrop:SetOutside(Minimap, mmOffset, -halfDiff + mmOffset)
+	Minimap.backdrop:SetOutside(Minimap, mmOffset, mmOffset)
 
 	locationPanel:ClearAllPoints()
-	locationPanel:Point("BOTTOMLEFT", Minimap, "TOPLEFT", -E.Border, (E.PixelMode and 0 or 3) - halfDiff)
-	locationPanel:Point("TOPRIGHT", Minimap, "TOPRIGHT", E.Border, LOCATION_HEIGHT - halfDiff)
+	locationPanel:Point("BOTTOMLEFT", Minimap, "TOPLEFT", -E.Border, E.PixelMode and 0 or 3)
+	locationPanel:Point("TOPRIGHT", Minimap, "TOPRIGHT", E.Border, LOCATION_HEIGHT)
 
-	-- Update the size and position of the Minimap location text
 	if Minimap.location and not locationPanel:IsShown() then
 		Minimap.location:ClearAllPoints()
-		Minimap.location:Point("TOP", Minimap, 0, -4 - halfDiff)
+		Minimap.location:Point("TOP", Minimap, 0, -4)
 	end
+
+	M:UpdateIcons()
 
 	self:HereBeDragonsPinsFix()
 end
