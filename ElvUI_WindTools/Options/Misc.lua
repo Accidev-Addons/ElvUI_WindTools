@@ -1102,7 +1102,7 @@ do
 	icons = icons .. E:TextureString(CT.cache.elvuiRoleIconsPath.DPS, ":16:16")
 	SampleStrings.ELVUI = icons
 
-	for _, pack in ipairs({ "FFXIV", "PHILMOD", "HEXAGON", "SUNUI", "LYNUI", "ELVUI_OLD" }) do
+	for _, pack in ipairs({ "FLAT", "FFXIV", "PHILMOD", "HEXAGON", "SUNUI", "LYNUI", "ELVUI_OLD" }) do
 		icons = ""
 
 		icons = icons .. E:TextureString(W.Media.RoleIcons[pack].TANK, ":16:16") .. " "
@@ -1194,6 +1194,7 @@ options.lfgList = {
 						SPEC = L["Specialization"],
 						SQUARE = L["Square"],
 						HEXAGON = SampleStrings.HEXAGON,
+						FLAT = SampleStrings.FLAT,
 						FFXIV = SampleStrings.FFXIV,
 						SUNUI = SampleStrings.SUNUI,
 						LYNUI = SampleStrings.LYNUI,

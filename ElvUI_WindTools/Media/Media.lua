@@ -461,6 +461,7 @@ AddMedia("round", "Round.tga", "Textures")
 AddMedia("inspectGemBG", "InspectGemBG.blp", "Textures")
 AddMedia("illMurloc1", "Illustration\\Murloc1.tga", "Textures")
 
+AddRoleIconPack("FLAT")
 AddRoleIconPack("FFXIV")
 AddRoleIconPack("PhilMod")
 AddRoleIconPack("Hexagon")
