@@ -56,9 +56,16 @@ local cachedNumQuests = 0
 ---@alias QuestProgressContext table<string, string?>
 
 local function ParseObjective(text)
+	text = gsub(text, "(%d)[%s\194\160]+(%d)", "%1%2")
 	local item, numFulfilled, numRequired = strmatch(text, "^(.*):%s*(%d+)%s*/%s*(%d+)")
 	if not item then
-		numFulfilled, numRequired, item = strmatch(text, "(%d+)/(%d+) ?(.*)")
+		numFulfilled, numRequired, item = strmatch(text, "(%d+)%s*/%s*(%d+) ?(.*)")
+	end
+	if not numFulfilled then
+		item, numFulfilled = strmatch(text, "^(.-):?%s*(%d+)%%")
+		if numFulfilled then
+			return item, tonumber(numFulfilled), 100, true
+		end
 	end
 	return item, tonumber(numFulfilled), tonumber(numRequired)
 end
@@ -80,12 +87,17 @@ local function FetchAllQuestProgressData()
 			for objectiveIndex = 1, GetNumQuestLeaderBoards(questIndex) do
 				local text, _, finished = GetQuestLogLeaderBoard(objectiveIndex, questIndex)
 				if text then
-					local item, numFulfilled, numRequired = ParseObjective(text)
+					local item, numFulfilled, numRequired, isPercent = ParseObjective(text)
+					local isFinished = finished and true or (numFulfilled and numRequired and numFulfilled >= numRequired)
+					if not numFulfilled then
+						item, numFulfilled, numRequired = text, isFinished and 1 or 0, 1
+					end
 					tinsert(objectiveData, {
 						item = item,
-						finished = finished and true or (numFulfilled and numRequired and numFulfilled >= numRequired),
+						finished = isFinished,
 						numFulfilled = numFulfilled,
 						numRequired = numRequired,
+						isPercent = isPercent,
 					})
 				end
 			end
@@ -211,7 +223,7 @@ function QP:ValidateObjectiveData(objectiveData)
 	if
 		(numFulfilled and numFulfilled > 0)
 		and (numRequired and numRequired > 0)
-		and (numFulfilled >= numRequired or numRequired <= self.db.disableIfRequiredOver)
+		and (numFulfilled >= numRequired or objectiveData.isPercent or numRequired <= self.db.disableIfRequiredOver)
 	then
 		return true
 	end
