@@ -1355,7 +1355,8 @@ options.itemLevel = {
 				enable = {
 					order = 0,
 					type = "toggle",
-					name = L["Enable"],
+					name = L["Item Level on Flyout Buttons"],
+					desc = L["Show item level on the item list that pops up when you hold Alt over a character equipment slot."],
 					width = "full",
 				},
 				font = {

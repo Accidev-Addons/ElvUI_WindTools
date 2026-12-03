@@ -123,11 +123,19 @@ function RM:ChangeShape()
 
 	-- Do not allow the Minimap to be dragged off screen because the canvas cannot go off screen
 	Minimap:SetClampedToScreen(true)
-	Minimap:SetClampRectInsets(0, 0, -halfDiff, halfDiff)
+	Minimap:SetClampRectInsets(0, 0, 0, 0)
 	Minimap:ClearAllPoints()
 	Minimap:Point("TOPRIGHT", holder, -mmOffset / mmScale, -mmOffset / mmScale + halfDiff - aboveSize)
 
+	local mover = _G.MinimapMover
+	local ratio = Minimap:GetEffectiveScale() / mover:GetEffectiveScale()
+	local topOffset = (-mmOffset / mmScale + halfDiff - aboveSize) * ratio
+	local topOver = max(topOffset, 0)
+	local bottomOver = max(-mover:GetHeight() - topOffset + Minimap:GetHeight() * ratio, 0)
+	mover:SetClampRectInsets(0, 0, topOver, -bottomOver)
+
 	-- Update mask
+	Minimap:SetMaskTexture([[Textures\MinimapMask]])
 	Minimap:SetMaskTexture(texturePath)
 	Minimap:SetHitRectInsets(0, 0, halfDiff, halfDiff)
 

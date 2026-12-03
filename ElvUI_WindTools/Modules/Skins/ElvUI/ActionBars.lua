@@ -79,6 +79,19 @@ function S:ElvUI_ActionBar_PositionAndSizeBarShapeShift()
 	self:ElvUI_ActionBar_SkinBar(_G.ElvUI_StanceBar, "STANCE")
 end
 
+function S:ElvUI_ActionBar_SkinTotemBar()
+	local bar = _G.ElvUI_TotemBar
+	if not (E.private.WT.skins.shadow and E.private.WT.skins.elvui.actionBarsButton and bar and bar.buttons) then
+		return
+	end
+
+	for button in pairs(bar.buttons) do
+		if not button.noBackdrop then
+			self:ElvUI_ActionBar_SkinButton(button)
+		end
+	end
+end
+
 function S:ElvUI_ActionBar_LoadKeyBinder()
 	local frame = _G.ElvUIBindPopupWindow
 	if not frame then
@@ -125,6 +138,12 @@ function S:ElvUI_ActionBars()
 
 	if not E.private.WT.skins.elvui.actionBarsButton then
 		return
+	end
+
+	if AB.TotemBar and not E.private.actionbar.masque.actionbars then
+		self:ElvUI_ActionBar_SkinTotemBar()
+		self:SecureHook(AB, "PositionAndSizeTotemBar", "ElvUI_ActionBar_SkinTotemBar")
+		self:SecureHook(AB, "MultiCastFlyoutFrame_ToggleFlyout", "ElvUI_ActionBar_SkinTotemBar")
 	end
 
 	local extraBar = _G.ExtraActionBarFrame
