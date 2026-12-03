@@ -33,7 +33,7 @@ options.help = {
 					name = "Discord",
 					image = W.Media.Icons.discord,
 					func = function()
-						E:StaticPopup_Show("WINDTOOLS_EDITBOX", nil, nil, "https://discord.gg/CXtYebMBb")
+						E:StaticPopup_Show("WINDTOOLS_EDITBOX", nil, nil, "https://discord.gg/innk")
 					end,
 					width = 0.7,
 				},

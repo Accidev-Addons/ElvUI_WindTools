@@ -143,7 +143,7 @@ do
 						icon .. " " .. L["%s %s Loaded."] .. " " .. L["Join our Discord: %s"],
 						self.Title,
 						self.Version,
-						"https://discord.gg/CXtYebMBb"
+						"https://discord.gg/innk"
 					)
 				)
 			end
