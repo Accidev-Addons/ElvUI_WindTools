@@ -16,9 +16,10 @@ function S:ElvUI_UnitFrames_UpdateNameSettings(_, f)
 
 	if not f.Health.backdrop.shadow then
 		self:CreateBackdropShadow(f.Health, true)
-		if f.Health.backdrop.shadow then
-			f.Health.backdrop.shadow:ClearAllPoints()
-			f.Health.backdrop.shadow:SetAllPoints(f.TargetGlow)
+		local shadow = f.Health.backdrop.shadow
+		if shadow then
+			local outset = shadow:GetBackdrop().edgeSize - E:Scale(E.PixelMode and 3 or 4, shadow)
+			shadow:SetOutside(f.TargetGlow, outset, outset, nil, true)
 		end
 	end
 end

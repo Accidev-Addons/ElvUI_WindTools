@@ -121,7 +121,7 @@ function S:CreateShadow(frame, size, r, g, b, force)
 	local shadow = CreateFrame("Frame", nil, frame)
 	-- Inherit strata: native nameplates report UNKNOWN, which SetFrameStrata cannot accept.
 	shadow:SetFrameLevel(frame:GetFrameLevel() or 1)
-	shadow:SetOutside(frame, size, size)
+	shadow:SetOutside(frame, size + 1, size + 1, nil, true)
 	shadow:SetBackdrop({ edgeFile = LSM:Fetch("border", "ElvUI GlowBorder"), edgeSize = size + 1 })
 	shadow:SetBackdropColor(r, g, b, 0)
 	shadow:SetBackdropBorderColor(r, g, b, 0.618)
