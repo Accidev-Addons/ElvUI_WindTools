@@ -5,6 +5,7 @@ local C = W.Utilities.Color
 
 local _G = _G
 local assert = assert
+local floor = floor
 local format = format
 local gsub = gsub
 local pairs = pairs
@@ -212,7 +213,7 @@ end
 
 ---@param objectiveData QuestObjectiveData
 ---@return boolean
-function QP:ValidateObjectiveData(objectiveData)
+function QP:ValidateObjectiveData(objectiveData, previousObjectiveData)
 	if not objectiveData then
 		return false
 	end
@@ -220,15 +221,17 @@ function QP:ValidateObjectiveData(objectiveData)
 	local numFulfilled = objectiveData.numFulfilled
 	local numRequired = objectiveData.numRequired
 
-	if
-		(numFulfilled and numFulfilled > 0)
-		and (numRequired and numRequired > 0)
-		and (numFulfilled >= numRequired or objectiveData.isPercent or numRequired <= self.db.disableIfRequiredOver)
-	then
+	if not (numFulfilled and numFulfilled > 0 and numRequired and numRequired > 0) then
+		return false
+	end
+
+	local maxMessages = self.db.disableIfRequiredOver
+	if numFulfilled >= numRequired or objectiveData.isPercent or numRequired <= maxMessages then
 		return true
 	end
 
-	return false
+	local previous = previousObjectiveData and previousObjectiveData.numFulfilled or 0
+	return floor(numFulfilled * maxMessages / numRequired) > floor(previous * maxMessages / numRequired)
 end
 
 function QP:ProcessQuestUpdate()
@@ -256,7 +259,7 @@ function QP:ProcessQuestUpdate()
 					local previousObjectiveData = previousQuestData.objectives[objectiveIndex]
 					if
 						IsObjectiveDataUpdated(objectiveData, previousObjectiveData)
-						and self:ValidateObjectiveData(objectiveData)
+						and self:ValidateObjectiveData(objectiveData, previousObjectiveData)
 					then
 						self:HandleQuestProgress(QUEST_STATUS.QUEST_UPDATE, questData, objectiveData)
 					end

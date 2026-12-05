@@ -133,13 +133,30 @@ local function AnyDisabled(a, b)
 	end
 end
 
-local function DisabledFunction(value)
+local function DisabledFunction(value, depth)
 	if value == true then
 		return function()
 			return true
 		end
 	end
-	return type(value) == "function" and value or nil
+	if type(value) ~= "function" then
+		return nil
+	end
+	return function(info)
+		local length = #info
+		if length <= depth then
+			return value(info)
+		end
+		local tail = { unpack(info, depth + 1, length) }
+		for i = length, depth + 1, -1 do
+			info[i] = nil
+		end
+		local result = value(info)
+		for i = 1, #tail do
+			info[depth + i] = tail[i]
+		end
+		return result
+	end
 end
 
 local function GateByEnable(group, path, get, disabled)
@@ -161,7 +178,8 @@ local function GateByEnable(group, path, get, disabled)
 		if type(option) == "table" then
 			local optionDisabled
 			if option.disabled ~= false then
-				optionDisabled = AnyDisabled(disabled, DisabledFunction(option.disabled))
+				local depth = #path + (option.type == "group" and 2 or 1)
+				optionDisabled = AnyDisabled(disabled, DisabledFunction(option.disabled, depth))
 				if
 					gate
 					and key ~= "enable"
